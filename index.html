@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg header">
+        <div class="container px-4">
+            <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div>
+                    <h4 class="mb-0">What's For Dinner</h4>
+                    <small class="text-muted d-none d-sm-inline">Your daily meal inspiration</small>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <div class="d-flex gap-3 align-items-center mt-3 mt-lg-0">
+                    <button class="btn btn-icon"><i class="far fa-bookmark"></i></button>
+                    <button class="btn btn-icon"><i class="fas fa-history"></i></button>
+                    <button class="btn btn-icon"><i class="fas fa-cog"></i></button>
+                    <div class="user-avatar">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg" alt="User">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="row g-0 container mx-auto py-5">
+            <!-- Left Side - Recipe Image (Full Height) -->
+            <div class="col-lg-5 col-md-12 image-column">
+                <div class="image-wrapper">
+                    <img id="recipeImage" src="" alt="Recipe" class="recipe-image">
+                    <div class="rating-badge">
+                        <i class="fas fa-star"></i>
+                        <strong id="rating">4.6</strong>
+                        <span id="reviews">(289 reviews)</span>
+                    </div>
+                    <div class="time-info-card">
+                        <div class="time-info-item">
+                            <div class="time-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="time-content">
+                                <div class="time-label">Prep Time</div>
+                                <div class="time-value" id="prepTime">20 min</div>
+                            </div>
+                        </div>
+                        <div class="time-info-item">
+                            <div class="time-icon">
+                                <i class="fas fa-fire" style="color: #FB2C36;"></i>
+                            </div>
+                            <div class="time-content">
+                                <div class="time-label">Cook Time</div>
+                                <div class="time-value" id="cookTime">30 min</div>
+                            </div>
+                        </div>
+                        <div class="time-info-item">
+                            <div class="time-icon">
+                                <i class="fas fa-users" style="color: #2B7FFF;"></i>
+                            </div>
+                            <div class="time-content">
+                                <div class="time-label">Servings</div>
+                                <div class="time-value" id="servings">4 people</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Recipe Details -->
+            <div class="col-lg-7 col-md-12 content-column">
+                <div class="recipe-content">
+                    <!-- Recipe Header -->
+                    <div class="recipe-header">
+                        <div class="mb-3">
+                            <span class="badge-tag badge-easy" id="difficulty">Easy</span>
+                            <span class="badge-tag badge-cuisine ms-2" id="cuisine">Asian</span>
+                        </div>
+                        
+                        <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
+                            <h1 class="recipe-title mb-0" id="recipeName">Vegetable Curry</h1>
+                            <div class="d-flex gap-2">
+                                <button class="action-btn">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <p class="recipe-description" id="recipeDescription">Hearty vegetarian curry with coconut milk</p>
+
+                        <!-- Warning Alert - Now conditionally shown -->
+                        <div class="alert-box" id="alertBox" style="display: none;">
+                            <i class="fas fa-exclamation-triangle alert-icon"></i>
+                            <div class="alert-content">
+                                <div class="alert-title">Extended Preparation Time</div>
+                                <div class="alert-text">This recipe requires more than 45 minutes to prepare. Plan accordingly!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs -->
+                    <ul class="recipe-tabs" role="tablist">
+                        <li class="tab-item">
+                            <button class="tab-link active" data-tab="ingredients">
+                                <i class="fas fa-list"></i> <span class="tab-text">Ingredients</span>
+                            </button>
+                        </li>
+                        <li class="tab-item">
+                            <button class="tab-link" data-tab="instructions">
+                                <i class="fas fa-book"></i> <span class="tab-text">Instructions</span>
+                            </button>
+                        </li>
+                        <li class="tab-item">
+                            <button class="tab-link" data-tab="nutrition">
+                                <i class="fas fa-chart-pie"></i> <span class="tab-text">Nutrition</span>
+                            </button>
+                        </li>
+                        <li class="tab-item">
+                            <button class="tab-link" data-tab="tips">
+                                <i class="fas fa-lightbulb"></i> <span class="tab-text">Chef's Tips</span>
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content-wrapper">
+                        <!-- Ingredients Tab -->
+                        <div class="tab-pane active" id="ingredients-tab">
+                            <ul class="ingredient-list" id="ingredientList"></ul>
+                            <div class="text-center">
+                                <button class="btn-try-another" onclick="changeRecipe()">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Try Another Recipe
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Instructions Tab -->
+                        <div class="tab-pane" id="instructions-tab">
+                            <div id="instructionList"></div>
+                            <div class="text-center mt-4">
+                                <button class="btn-try-another" onclick="changeRecipe()">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Try Another Recipe
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Nutrition Tab -->
+                        <div class="tab-pane" id="nutrition-tab">
+                            <div class="nutrition-grid" id="nutritionInfo"></div>
+                            <div class="text-center mt-4">
+                                <button class="btn-try-another" onclick="changeRecipe()">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Try Another Recipe
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chef's Tips Tab -->
+                        <div class="tab-pane" id="tips-tab">
+                            <div id="tipsList"></div>
+                            <div class="text-center mt-4">
+                                <button class="btn-try-another" onclick="changeRecipe()">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Try Another Recipe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
